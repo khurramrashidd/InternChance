@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}{{ L('Feedback', 'फ़ीडबैक', 'فیڈبیک') }}{% endblock %}
+{% block content %}{{ ui.head(L('Tell us what to fix', 'बताइए क्या ठीक करें', 'بتائیں کیا ٹھیک کریں'), '', 'chat') }}<div class="wrap narrow section"><form class="card" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="/feedback">{{ ui.sel('rating', L('Rating', 'रेटिंग', 'ریٹنگ'), [('', '-'), (5, '5'), (4, '4'), (3, '3'), (2, '2'), (1, '1')]) }}{{ ui.area('text', L('Your note', 'आपका संदेश', 'آپ کا پیغام'), 5, max=1000, extra='required dir="auto"') }}<button class="btn btn-amber">{{ L('Send', 'भेजें', 'بھیجیں') }}</button></form></div>{% endblock %}

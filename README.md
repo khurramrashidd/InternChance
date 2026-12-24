@@ -1,165 +1,187 @@
-**Live demo:** https://internchance.onrender.com (free Render plan, so the first load can take about a minute)
+# InternChance
 
-```markdown 
-  🚀InternChance Pro - AI Career Architect   ( https://internchance.onrender.com)   
+**Free internship preparation for students in India: a readiness score that explains itself, plus resume, interview, practice, planning and safety tools.**
+A product of [Ibtidaa Tech](https://ibtidaatech.com) · *From Beginning to Impact*
 
-  InternChance Pro   is an intelligent career dashboard designed to help students evaluate their internship readiness and receive personalized, AI-driven coaching.
+**Live app:** https://internchance.onrender.com (free Render plan, so the first load after a quiet period can take about a minute)
 
-By combining Machine Learning (Random Forest) for probability prediction and Generative AI (Google Gemini) for qualitative analysis, this tool acts as a 24/7 personal career coach.
+Works in **English, Hindi and Urdu**, on phones and computers. Every tool works without an account.
 
----
+> **The score is only a calculation, not a guarantee of selection or rejection.** The app says so next to every score, in the PDF,
+> on the share picture, on shared and public pages, in the class CSV, in the API and in the MCP answers.
 
-   ✨ Features  
+![Home](docs/screenshots/home.jpg)
 
-     1. AI Probability Predictor
-- Uses a trained Machine Learning model   (Random Forest) to analyze student stats.
--   Inputs: CGPA, DSA Problems Solved, Projects, Hackathons, Certifications.
--   Output:   A percentage probability of being shortlisted for top-tier internships.
+## What the score is, honestly
 
-    🧠 2. Deep Profile Analysis (Gemini Powered)
-- Goes beyond simple numbers to explain   "Why?"  
-- Generates a custom HTML report highlighting strengths and weaknesses.
-- Provides a   Personalized Roadmap   to fill skill gaps.
-
-    🎓 3. Smart Learning Hub
--   Dynamic Topic Suggestions:   The AI extracts specific technical topics you need to learn.
--   One-Click Learning:   Click on suggested tags (e.g., "Learn Docker") to instantly find curated YouTube tutorials.
--   Custom Search:   A built-in search bar to find video resources for any other topic without leaving the dashboard.
-
-    💬 4. AI Career Assistant (Chatbot)
-- A conversational interface to ask specific questions about interviews, resume tips, or industry trends.
-- Powered by Google's   Gemini-Pro   model.
-
-    📱 5. Modern & Responsive UI
--   Mobile-First Design:   Fully responsive sidebar and grid layout that works on phones, tablets, and desktops.
--   Glassmorphism UI:   Clean, modern aesthetics with interactive cards and smooth animations.
--   Daily Motivation:   Embedded YouTube Shorts section for daily inspiration.
-
----
-
-   🛠️ Tech Stack
-
--   Backend:   Python, Flask
--   ML Engine:   Scikit-learn (Random Forest Classifier), Pandas
--   AI Integration:   Google Generative AI (Gemini)
--   Frontend:   HTML5, CSS3 (Custom responsive design), JavaScript (Vanilla)
--   Icons & Fonts:   FontAwesome, Google Fonts (Poppins)
-
----
-
-   ⚙️ Installation & Setup
-
-    1. Clone the Repository
-```bash
-git clone [https://github.com/yourusername/internchance.git](https://github.com/yourusername/internchance.git)
-cd internchance
+The base model learns from `data/internship_data.csv`. That dataset is **synthetic**. Its label follows one formula with no exceptions in all
+5,000 rows (a test checks this):
 
 ```
-
-    2. Create a Virtual Environment (Optional but Recommended)
-
-```bash
-python -m venv venv
-  Windows
-venv\Scripts\activate
-  Mac/Linux
-source venv/bin/activate
-
+0.30*cgpa + 0.25*dsa + 0.20*projects + 0.15*hackathons + 0.10*certs > 5.0
 ```
 
-    3. Install Dependencies
+So these results on 1,000 held-out rows show only how well a model copies that formula. They say **nothing** about real hiring.
 
-Create a `requirements.txt` file (if not present) with the following and install it:
+| Model | Accuracy | F1 | ROC AUC | Brier |
+|---|---|---|---|---|
+| Always "not shortlisted" (baseline) | 0.844 | 0.000 | 0.500 | 0.156 |
+| Random Forest (first version of this app) | 0.966 | 0.886 | 0.994 | 0.025 |
+| Logistic regression (used now) | 0.870 | 0.286 | 0.992 | 0.073 |
 
-```txt
-flask
-pandas
-scikit-learn
-google-generativeai
+- **Why logistic regression?** Every point it gives can be explained, and it needs no machine learning library on the server. It is strongly
+  regularised on purpose, so it gives gradual answers instead of 0% or 100%.
+- **A bug it fixes:** the old form asked for 0 to 500 DSA problems, but the model was trained on a 1 to 5 scale. Problems solved are now mapped
+  to that scale (50, 150, 300 and 500 are the steps).
+- **Other inputs** (past internships, portfolio, referral, college, communication, resume score, skill match) use weights **chosen by the
+  author**, because no data exists for them. Leaving one empty never changes the score, and no college lowers it.
+- **Other streams** use the same weights with different labels, so those scores are an even rougher guide.
+- **Learning from real results:** signed-in users can report, with consent, whether they were shortlisted. After 200 reports (at least 30 of
+  each result) the admin can retrain. The new weights start from the old ones and are used only if they do at least as well on held-out reports.
+
+`python train_model.py` rebuilds `data/model.json` and the table above.
+
+## Features
+
+**Prepare**
+- **Readiness score** for 10 streams: what moved it, the next steps that help most, what-if sliders, an anonymous peer comparison (after 50
+  scores in a stream), an explanation from the coach, a PDF career report.
+- **Resume check:** reads a PDF, fills in your score form, gives an ATS-style score, compares it with a job description, and shows what a
+  recruiter sees in 6 seconds. **Line rewriter** and an ATS-friendly **resume builder** (PDF).
+- **Mock interview:** typed or spoken answers, marks for structure, tips. **Speaking coach** (pace, filler words), **self-introduction**
+  writer, HR and group discussion bank.
+- **Daily practice** (aptitude, DSA, CS core) with a streak, unlimited extra questions and a **timed mock test**.
+- **Skill roadmap** for 16 roles, week by week, with free courses and a YouTube learning hub.
+
+**Show your work**
+- **GitHub check**, **Codeforces** count (LeetCode has no public API, so that number is typed in), **good first issues**, **project ideas** with a README template, **LinkedIn** writer,
+  an optional **public page** (18+ only) and a private, read-only **mentor link**.
+
+**Apply safely**
+- **Fake offer check**, cover letters, cold emails, **referral** and follow-up messages, **programmes and dates** with calendar export,
+  **PM Internship Scheme** check, **offer comparison** after living costs, company brief, steps after a rejection.
+- **Tracker:** applications board, weekly goals, practice log, deadlines, score history.
+
+**Colleges:** a placement cell can score a class CSV. The file is processed in memory and never stored.
+
+**Share:** WhatsApp, copy link, or a ready-made picture. The link holds only the score, stage and stream.
+
+**Admin:** result reports, calibration and drift, retraining, feedback, hiding public pages.
+
+**Removed from the first version:** "Find jobs". An AI invented those listings, so the companies and openings were not real.
+
+## UN Sustainable Development Goals
+
+| Goal | How InternChance serves it |
+|---|---|
+| **SDG 8: Decent Work and Economic Growth** (targets 8.5, 8.6) | Helps young people reach first jobs on fairer terms, and protects them from fee fraud and fake offers. |
+| **SDG 4: Quality Education** (target 4.4) | Free skill plans, practice and feedback for work, in three languages. |
+
+## Privacy and safety
+
+- Resumes, chats, offer messages and class files are never stored. The resume and offer checks use rules, not AI.
+- Coach and writing tools send your text to free AI services. The app says so and asks people to leave out ID and bank details.
+- Without an account, saved work stays in the browser. With one, the app stores a name, a scrambled code (not the email), the tracker, any page
+  you publish and the results you choose to report. Everything can be downloaded or deleted.
+- The peer comparison stores only counts per stream.
+- If a message suggests someone may harm themselves, the app shows **Tele-MANAS 14416** and **112** instead of an AI answer.
+- Fraud help points to **1930** and cybercrime.gov.in.
+
+## Free services
+
+| Service | Used for | Key |
+|---|---|---|
+| Pollinations | Coach and writing (first try) | none |
+| Cloudflare Workers AI, Groq, Google Gemini (up to 3 keys), OpenRouter free models | Fallbacks, in this order | optional |
+| Built-in answers | Every AI tool still answers when all AI is down | none |
+| GitHub API, Codeforces API | Public profile lookups | none (optional `GITHUB_TOKEN`) |
+| Firebase Authentication and Firestore (shared `ibtidaasdg` project, under `apps/internchance/`) | Optional sign-in and saved data | service account |
+| Render | Hosting | none |
+
+## Facts and sources (checked on 23 December 2026)
+
+- **PM Internship Scheme:** Ministry of Corporate Affairs guidelines of 12 March 2026, read through press reports: age 18 to 25, Rs 9,000 a month,
+  Rs 6,000 one-time grant, 6 or 9 months, final-year students with an NOC. The pilot round was extended until December 2026 and nothing after it had
+  been announced. The app sends people to pminternship.mca.gov.in for the final word.
+- **Programme dates:** GSoC 2027 (Google's flyer), MLH Fellowship, LFX Mentorship (CNCF's planning page), JNCASR, IIT Bhubaneswar and the Science
+  Academies. Dates marked "expected" are not announced. Update `PROGRAMS` in `internchance/content.py` each season.
+
+## API and MCP
+
+`/developers` lists the free JSON API (`/api/score`, `/api/ats`, `/api/offer-check`, `/api/programs`, `/api/practice`). The first version's
+`/predict`, `/analyze` and `/chat` still answer with the same fields.
+
+The MCP server gives Claude Desktop, Claude Code, VS Code or Cursor 8 tools: `readiness_score`, `ats_check`, `offer_check`, `skill_roadmap`,
+`practice_questions`, `programmes`, `pm_internship_check`, `profile_stats`.
 
 ```
-
-Run installation:
-
-```bash
-pip install -r requirements.txt
-
+python mcp_server.py            # stdio (VS Code reads .vscode/mcp.json)
+python mcp_server.py --http     # http://127.0.0.1:8000/mcp
 ```
 
-    4. Set Up API Key
-
-Open `app.py` and replace the placeholder API key with your actual   Google Gemini API Key  :
-
-```python
-genai.configure(api_key="YOUR_ACTUAL_API_KEY_HERE")
-
+```json
+{"mcpServers": {"internchance": {"command": "C:\\path\\to\\InternChance\\.venv\\Scripts\\python.exe",
+                                  "args": ["C:\\path\\to\\InternChance\\mcp_server.py"]}}}
 ```
 
- (Note: It is best practice to use environment variables for API keys in production) 
-
-    5. Train the Model (First Run Only)
-
-Before running the app, ensure the ML model is trained and saved.
-
-```bash
-python train_model.py
+## Run locally (Windows CMD)
 
 ```
-
-This will generate `model.pkl` in your directory.
-
-    6. Run the Application
-
-```bash
+cd InternChance
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+pytest -q
+set INTERNCHANCE_DEV_LOGIN=1
 python app.py
-
 ```
 
-Visit `http://127.0.0.1:5000` in your browser.
+Open http://127.0.0.1:5000. `INTERNCHANCE_DEV_LOGIN=1` adds test sign-in buttons on your own computer; it is ignored on Render.
 
----
+## Deploy on Render
 
-   📂 Project Structure
+The existing service needs no change: build `pip install -r requirements.txt`, start `gunicorn app:app`. Push to `main` and it redeploys.
+Without Firebase the app uses SQLite, which Render's free plan wipes at every restart, and sign-in stays off.
 
-```
-InternChance/
-│
-├── app.py                   Main Flask application & routes
-├── train_model.py           Script to train and save the ML model
-├── model.pkl                Serialized Machine Learning model
-│
-├── data/
-│   └── internship_data.csv   Dataset for training
-│
-├── static/
-│   ├── style.css            Main stylesheet (Responsive & Modern)
-│   └── script.js            Frontend logic (API calls, UI updates)
-│
-├── templates/
-│   ├── base.html            Base HTML layout with headers/scripts
-│   └── index.html           Main dashboard template
-│
-└── README.md                Project documentation
+To switch on sign-in and permanent data, run `python scripts\firebase_setup.py` and paste the lines of
+`firebase-setup\render_env_internchance.txt` into Render → InternChance → Environment.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `GEMINI_API_KEY_3` | none | tried one after another, as in the first version |
+| `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`, `POLLINATIONS_API_KEY` | none | optional AI fallbacks |
+| `OPENROUTER_MODEL` | `openrouter/free` | another model name can be set later |
+| `FIREBASE_SERVICE_ACCOUNT`, `FIREBASE_WEB_CONFIG` | none | sign-in and Firestore |
+| `INTERNCHANCE_ADMIN_EMAILS` | khurramrashid0786@gmail.com | comma-separated admin Google accounts |
+| `GITHUB_TOKEN` | none | raises GitHub's lookup limit; no scopes needed |
+| `INTERNCHANCE_AI_PER_HOUR` / `INTERNCHANCE_DATA_PER_HOUR` | 30 / 40 | limits per visitor |
+| `INTERNCHANCE_CLOUD_TEXT_PER_DAY` | 600 | daily cap on keyed AI calls |
+| `SECRET_KEY` | made and stored by the app | set it to keep share links and sign-ins valid without Firestore |
+
+## Project structure
 
 ```
-
-   📸 Usage Guide
-
-1.   Dashboard:   Enter your academic and technical stats in the "Profile Stats" card.
-2.   Analyze:   Click "Analyze Probability" to see your score.
-3.   Get Coaching:   If you want deeper insights, click   "Get AI Coaching"  .
-4.   Learn:   Use the generated   Topic Buttons   to watch tutorials or ask the   Chatbot   for specific advice.
-
----
-
-   🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to fork the repository and submit a pull request.
-
-   📄 License
-
-This project is open-source and available under the [MIT License](https://www.google.com/search?q=LICENSE).
-
+app.py                  start file for Render and local runs
+train_model.py          rebuilds data/model.json from the synthetic dataset
+mcp_server.py           MCP server launcher
+internchance/
+  model.py              the score, its explanation, retraining and drift
+  resume.py             PDF reading, ATS-style check, 6-second view
+  checks.py             offer check, PM scheme, roadmap, offers, calendar, class CSV
+  practice.py           question generators and bank
+  ai.py, llm.py         coach tasks with built-in answers, and the free AI chain
+  lookups.py            GitHub, Codeforces
+  services.py, store.py accounts, saved work, reports, public pages; Firestore or SQLite
+  web.py                pages, tools and API
+  pdf.py, content.py    PDFs and share picture; all texts in three languages
+templates/, static/     pages and front end
+tests/                  66 tests: model, resume, checks, AI fallbacks, every page and tool in 3 languages, accounts, MCP
 ```
 
-```
+## Licence and credits
+
+MIT, as stated in the first version.
+
+Built by [Khurram Rashid](https://www.linkedin.com/in/khurramrashidd) for Ibtidaa Tech. Fonts: Noto (SIL Open Font License).
+
+© 2026 Ibtidaa Tech · [ibtidaatech.com](https://ibtidaatech.com) · ibtidaatech@gmail.com

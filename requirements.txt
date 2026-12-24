@@ -1,6 +1,10 @@
-flask
-numpy
-scikit-learn
-pandas
-google-generativeai
-gunicorn
+# InternChance - Flask web app + MCP server. Python 3.11-3.13 (3.12 on Render via .python-version).
+# scikit-learn is needed only to retrain the base model: see requirements-train.txt
+Flask>=3.1,<4
+gunicorn>=23
+httpx>=0.27
+fpdf2>=2.8
+uharfbuzz>=0.40
+pypdfium2>=4.30
+firebase-admin>=6.5
+mcp>=2.3,<3

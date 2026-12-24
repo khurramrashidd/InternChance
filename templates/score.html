@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}{% from "_icons.html" import icon %}
+{% block title %}{{ L('Readiness score', 'तैयारी स्कोर', 'تیاری اسکور') }}{% endblock %}
+{% block content %}
+{{ ui.head(L('Your readiness score', 'आपका तैयारी स्कोर', 'آپ کا تیاری اسکور'), L('Fill in what you know. An empty box counts as a typical value.', 'जो पता है भरिए। ख़ाली बॉक्स को सामान्य मान माना जाता है।', 'جو معلوم ہے بھریں۔ خالی خانے کو عام قدر مانا جاتا ہے۔'), 'target') }}
+<div class="wrap section">{{ ui.notice(NOT_A_GUARANTEE) }}<div class="score-layout">
+{% call ui.tool('score', 'card', 'score-form') %}
+{{ ui.streams('data-stream') }}
+<div class="grid2">
+{{ ui.inp('cgpa', tr(C.FIELD_NAMES.cgpa), 'number', '8.2', extra='step="0.01" min="0" max="100" inputmode="decimal" required') }}
+<label class="field" data-only="tech"><span>{{ tr(C.STREAMS.tech.level) }}</span><input type="number" name="dsa_solved" min="0" max="5000" inputmode="numeric" placeholder="150"></label>
+<label class="field" data-not="tech"><span data-label="level">{{ tr(C.STREAMS.other.level) }}</span><input type="number" name="level" min="1" max="5" inputmode="numeric" placeholder="3"></label>
+{% for f, ph in (('projects', 3), ('events', 2), ('certs', 2)) %}<label class="field"><span data-label="{{ f }}">{{ tr(C.STREAMS.tech[f]) }}</span><input type="number" name="{{ f }}" min="0" max="50" inputmode="numeric" placeholder="{{ ph }}"></label>{% endfor %}
+{{ ui.inp('internships', tr(C.FIELD_NAMES.internships), 'number', '0', extra='min="0" max="20" inputmode="numeric"') }}</div>
+<details class="more"><summary>{{ L('More details (optional)', 'और जानकारी (वैकल्पिक)', 'مزید معلومات (اختیاری)') }}</summary><div class="grid2">
+{{ ui.sel('communication', tr(C.FIELD_NAMES.communication), [('', '-'), (1, '1'), (2, '2'), (3, '3'), (4, '4'), (5, '5')]) }}
+{{ ui.sel('portfolio', tr(C.FIELD_NAMES.portfolio), [('', '-'), (0, L('None', 'नहीं', 'نہیں')), (1, L('Some work', 'कुछ काम', 'کچھ کام')), (2, L('Strong', 'मज़बूत', 'مضبوط'))]) }}
+{{ ui.inp('resume', tr(C.FIELD_NAMES.resume), 'number', extra='min="0" max="100"', hint=L('From the resume check', 'रिज़्यूमे जाँच से', 'ریزیومے جانچ سے')) }}
+{{ ui.inp('match', tr(C.FIELD_NAMES.match), 'number', extra='min="0" max="100"', hint=L('From the roadmap or resume check', 'रोडमैप या रिज़्यूमे जाँच से', 'روڈ میپ یا ریزیومے جانچ سے')) }}
+{{ ui.sel('referral', L('Do you have a referral?', 'क्या रेफ़रल है?', 'کیا ریفرل ہے؟'), [('', '-'), (0, L('No', 'नहीं', 'نہیں')), (1, L('Yes', 'हाँ', 'ہاں'))]) }}
+{{ ui.sel('tier1', L('College', 'कॉलेज', 'کالج'), [('', L('Prefer not to say', 'नहीं बताना', 'نہیں بتانا')), (0, L('Other college', 'अन्य कॉलेज', 'دیگر کالج')), (1, L('IIT, NIT, IIIT, IIM, NLU or similar', 'IIT, NIT, IIIT, IIM, NLU या ऐसे', 'IIT، NIT، IIIT، IIM، NLU یا ایسے'))]) }}</div>
+<p class="small muted">{{ L('Your college never lowers the score.', 'कॉलेज से स्कोर कभी कम नहीं होता।', 'کالج سے اسکور کبھی کم نہیں ہوتا۔') }}</p></details>
+<div class="row">{{ ui.go(L('Calculate', 'गणना करें', 'حساب کریں'), 'target', 'btn-amber') }}<a class="btn btn-ghost" href="/resume">{{ icon('doc', 16) }} {{ L('Fill from resume', 'रिज़्यूमे से भरें', 'ریزیومے سے بھریں') }}</a></div>
+{% endcall %}</div></div>
+<script type="application/json" id="stream-labels">{ {% for k, v in C.STREAMS.items() %}{{ k|tojson }}: { {% for f in ('level', 'projects', 'events', 'certs') %}{{ f|tojson }}: {{ tr(v[f])|tojson }}{{ ',' if not loop.last }}{% endfor %} }{{ ',' if not loop.last }}{% endfor %} }</script>
+{% endblock %}

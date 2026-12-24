@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}{% from "_icons.html" import icon %}
+{% block title %}{{ L('Get internship-ready', 'इंटर्नशिप के लिए तैयार हों', 'انٹرنشپ کے لیے تیار ہوں') }}{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap hero-in"><div>
+  <p class="eyebrow">{{ L('Free for every student', 'हर छात्र के लिए मुफ़्त', 'ہر طالب علم کے لیے مفت') }}</p>
+  <h1>{{ L('Know where you stand. Know what to do next.', 'जानिए आप कहाँ हैं। जानिए आगे क्या करना है।', 'جانیں آپ کہاں ہیں۔ جانیں آگے کیا کرنا ہے۔') }}</h1>
+  <p class="lead">{{ L('An internship readiness score that explains itself, plus resume, interview, practice and planning help for tech and nine other streams.', 'ऐसा इंटर्नशिप स्कोर जो ख़ुद को समझाता है, साथ में रिज़्यूमे, इंटरव्यू, अभ्यास और योजना में मदद: टेक और नौ अन्य स्ट्रीम के लिए।', 'ایسا انٹرنشپ اسکور جو خود کو سمجھاتا ہے، ساتھ میں ریزیومے، انٹرویو، مشق اور منصوبے میں مدد: ٹیک اور نو دیگر اسٹریم کے لیے۔') }}</p>
+  <div class="row"><a class="btn btn-amber" href="/score">{{ icon('target', 18) }} {{ L('Calculate my score', 'मेरा स्कोर निकालें', 'میرا اسکور نکالیں') }}</a><a class="btn btn-outline-white" href="/resume">{{ icon('doc', 18) }} {{ L('Start from my resume', 'मेरे रिज़्यूमे से शुरू करें', 'میرے ریزیومے سے شروع کریں') }}</a></div>
+  <p class="small on-dark">{{ icon('alert', 14) }} {{ NOT_A_GUARANTEE }}</p></div>
+  <div class="hero-side"><div class="glass"><p class="eyebrow">{{ L('Thought for today', 'आज का विचार', 'آج کا خیال') }}</p><p class="phrase-big">{{ tip }}</p><p><button class="btn btn-outline-white btn-small" type="button" data-speak="{{ tip }}">{{ icon('speaker', 16) }} {{ L('Listen', 'सुनें', 'سنیں') }}</button> <a class="btn btn-outline-white btn-small" href="{{ COMPANY.youtube }}" target="_blank" rel="noopener">{{ icon('play', 16) }} YouTube</a></p></div>
+  <div class="glass" data-home-week data-a="{{ L('Score', 'स्कोर', 'اسکور') }}" data-c="{{ L('Applications', 'आवेदन', 'درخواستیں') }}" hidden><p class="eyebrow">{{ L('Your progress', 'आपकी प्रगति', 'آپ کی پیش رفت') }}</p><div data-home-week-body></div></div></div>
+</div></section>
+<section class="wrap section" id="tools">
+{% for title, tiles in [
+ (L('Prepare', 'तैयारी', 'تیاری'), [
+  ('/score', 'target', L('Readiness score', 'तैयारी स्कोर', 'تیاری اسکور'), L('See what raises or lowers it', 'देखें क्या बढ़ाता या घटाता है', 'دیکھیں کیا بڑھاتا یا گھٹاتا ہے')),
+  ('/resume', 'doc', L('Resume check', 'रिज़्यूमे जाँच', 'ریزیومے جانچ'), L('ATS check, 6-second view, better lines', 'ATS जाँच, 6 सेकंड की नज़र, बेहतर पंक्तियाँ', 'ATS جانچ، 6 سیکنڈ کی نظر، بہتر سطریں')),
+  ('/resume/builder', 'pencil', L('Resume builder', 'रिज़्यूमे बनाएँ', 'ریزیومے بنائیں'), L('A clean PDF that software can read', 'साफ़ PDF जिसे सॉफ़्टवेयर पढ़ सके', 'صاف PDF جسے سافٹ ویئر پڑھ سکے')),
+  ('/interview', 'mic', L('Mock interview', 'मॉक इंटरव्यू', 'موک انٹرویو'), L('Type or speak, get marks and tips', 'लिखें या बोलें, अंक और सुझाव पाएँ', 'لکھیں یا بولیں، نمبر اور مشورے پائیں')),
+  ('/practice', 'quiz', L('Daily practice', 'रोज़ का अभ्यास', 'روز کی مشق'), L('5 questions a day and a timed test', 'रोज़ 5 सवाल और समय वाला टेस्ट', 'روز 5 سوال اور وقت والا ٹیسٹ')),
+  ('/roadmap', 'flag', L('Skill roadmap', 'स्किल रोडमैप', 'مہارت روڈ میپ'), L('What to learn each week, for free', 'हर हफ़्ते क्या सीखें, मुफ़्त', 'ہر ہفتے کیا سیکھیں، مفت'))]),
+ (L('Show your work', 'अपना काम दिखाएँ', 'اپنا کام دکھائیں'), [
+  ('/profile-tools#github', 'code', L('GitHub check', 'GitHub जाँच', 'GitHub جانچ'), L('What a recruiter sees on your profile', 'भर्ती करने वाला क्या देखता है', 'بھرتی کرنے والا کیا دیکھتا ہے')),
+  ('/profile-tools#coding', 'chart', L('Coding stats', 'कोडिंग आँकड़े', 'کوڈنگ اعداد'), 'Codeforces, LeetCode'),
+  ('/profile-tools#issues', 'search', L('Good first issues', 'शुरुआती ओपन-सोर्स काम', 'ابتدائی اوپن سورس کام'), L('Open source work that suits a beginner', 'शुरू करने वालों के लिए ओपन सोर्स', 'شروع کرنے والوں کے لیے اوپن سورس')),
+  ('/profile-tools#ideas', 'bulb', L('Project ideas', 'प्रोजेक्ट आइडिया', 'پروجیکٹ آئیڈیا'), L('By stream and level, with a README', 'स्ट्रीम और स्तर से, README के साथ', 'اسٹریم اور سطح سے، README کے ساتھ')),
+  ('/profile-tools#linkedin', 'users', L('LinkedIn writer', 'LinkedIn लेखक', 'LinkedIn تحریر'), L('Headline, About and a post', 'हेडलाइन, परिचय और पोस्ट', 'ہیڈ لائن، تعارف اور پوسٹ')),
+  ('/account#public', 'globe', L('Public page', 'सार्वजनिक पेज', 'عوامی صفحہ'), L('One link with your skills and projects', 'स्किल और प्रोजेक्ट का एक लिंक', 'مہارت اور پروجیکٹ کا ایک لنک'))]),
+ (L('Apply safely', 'सुरक्षित आवेदन', 'محفوظ درخواست'), [
+  ('/offers', 'shield', L('Fake offer check', 'नक़ली ऑफ़र जाँच', 'جعلی آفر جانچ'), L('Paste a message, see warning signs', 'संदेश डालें, चेतावनी संकेत देखें', 'پیغام ڈالیں، خطرے کی علامات دیکھیں')),
+  ('/letters', 'send', L('Letters and referrals', 'पत्र और रेफ़रल', 'خط اور ریفرل'), L('Cover letter, cold email, referral note', 'कवर लेटर, ईमेल, रेफ़रल संदेश', 'کور لیٹر، ای میل، ریفرل پیغام')),
+  ('/programs', 'calendar', L('Programmes and dates', 'कार्यक्रम और तारीख़ें', 'پروگرام اور تاریخیں'), L('GSoC, MLH, PM Internship Scheme', 'GSoC, MLH, PM इंटर्नशिप योजना', 'GSoC، MLH، PM انٹرنشپ اسکیم')),
+  ('/tracker', 'check', L('Application tracker', 'आवेदन ट्रैकर', 'درخواست ٹریکر'), L('Applications, goals and practice log', 'आवेदन, लक्ष्य और अभ्यास लॉग', 'درخواستیں، اہداف اور مشق لاگ')),
+  ('/offers#compare', 'compare', L('Compare offers', 'ऑफ़र की तुलना', 'آفر کا موازنہ'), L('Stipend after living costs, and more', 'ख़र्च के बाद स्टाइपेंड, और भी', 'خرچ کے بعد وظیفہ، اور بھی')),
+  ('/offers#rejection', 'heart', L('After a rejection', 'अस्वीकृति के बाद', 'انکار کے بعد'), L('Five kind steps', 'पाँच नरम क़दम', 'پانچ نرم قدم'))])] %}
+<h2>{{ title }}</h2><div class="tile-grid home-tiles">{% for href, ic, t, d in tiles %}<a class="card tile" href="{{ href }}">{{ icon(ic, 24) }}<b>{{ t }}</b><small>{{ d }}</small></a>{% endfor %}</div>
+{% endfor %}</section>
+<section class="wrap section"><div class="cta-band"><div><h2>{{ L('For colleges and placement cells', 'कॉलेज और प्लेसमेंट सेल के लिए', 'کالج اور پلیسمنٹ سیل کے لیے') }}</h2><p>{{ L('Upload a class list and see where the batch needs help. The file is not stored.', 'क्लास की सूची डालें और देखें बैच को कहाँ मदद चाहिए। फ़ाइल सहेजी नहीं जाती।', 'کلاس کی فہرست ڈالیں اور دیکھیں بیچ کو کہاں مدد چاہیے۔ فائل محفوظ نہیں ہوتی۔') }}</p></div><a class="btn btn-amber" href="/campus">{{ L('Open', 'खोलें', 'کھولیں') }}</a></div></section>
+{% endblock %}

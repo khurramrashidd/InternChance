@@ -1,17 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
+{% from "_icons.html" import icon %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InternChance Pro | AI Career Architect</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{% endblock %} · {{ APP_NAME }} by Ibtidaa Tech</title>
+<meta name="description" content="{% block description %}{{ L('Free internship help for students: an explained readiness score, resume check, mock interview, practice and planning.', 'छात्रों के लिए मुफ़्त इंटर्नशिप मदद: समझाया हुआ स्कोर, रिज़्यूमे जाँच, मॉक इंटरव्यू, अभ्यास और योजना।', 'طلبہ کے لیے مفت انٹرنشپ مدد: سمجھایا ہوا اسکور، ریزیومے جانچ، موک انٹرویو، مشق اور منصوبہ۔') }}{% endblock %}">
+<meta name="theme-color" content="#0F4784">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="{{ self.title() }} · {{ APP_NAME }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{% block ogimage %}{{ APP_URL }}/static/img/og-card.png{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ ASSET_V }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ic.css') }}?v={{ ASSET_V }}">
+{% block head %}{% endblock %}
+<script>try{var th=localStorage.getItem('pd_theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}</script>
 </head>
-<body>
-    
-    {% block content %}{% endblock %}
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
-</html>
+<body class="lang-{{ lang }}">
+<a class="skip" href="#main">{{ L('Skip to content', 'सीधे सामग्री पर जाएँ', 'سیدھے مواد پر جائیں') }}</a>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/" aria-label="{{ APP_NAME }}"><img src="/static/img/logo.svg" width="40" height="40" alt=""><span class="brand-text"><strong>{{ APP_NAME }}</strong><small>by Ibtidaa Tech</small></span></a>
+  <nav class="mainnav" aria-label="Main">
+    {% for href, ic, name in [('/score', 'target', L('My score', 'मेरा स्कोर', 'میرا اسکور')), ('/resume', 'doc', L('Resume', 'रिज़्यूमे', 'ریزیومے')), ('/interview', 'mic', L('Interview', 'इंटरव्यू', 'انٹرویو')), ('/practice', 'quiz', L('Practice', 'अभ्यास', 'مشق')), ('/roadmap', 'flag', L('Roadmap', 'रोडमैप', 'روڈ میپ')), ('/tracker', 'calendar', L('Tracker', 'ट्रैकर', 'ٹریکر')), ('/#tools', 'box', L('All tools', 'सभी टूल', 'تمام ٹولز'))] %}
+    <a href="{{ href }}" class="{{ 'on' if request.path.startswith(href) }}">{{ icon(ic, 18) }}<span>{{ name }}</span></a>{% endfor %}
+  </nav>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="{{ L('Language', 'भाषा', 'زبان') }}">{% for code, name in LANGS.items() %}<a href="{{ lang_url(code) }}" lang="{{ code }}" class="{{ 'on' if code == lang }}">{{ name }}</a>{% endfor %}</div>
+    <button class="iconbtn" type="button" data-theme-toggle aria-label="{{ L('Light or dark', 'हल्का या गहरा', 'ہلکا یا گہرا') }}">{{ icon('moon', 18) }}</button>
+    {% if user %}<a class="iconbtn" href="/account">{{ icon('user', 18) }}<span class="hide-sm">{{ user.name|truncate(14, True, '…') }}</span></a>{% if user.admin %}<a class="iconbtn" href="/admin" aria-label="Admin">{{ icon('shield', 18) }}</a>{% endif %}
+    {% else %}<a class="iconbtn" href="/login">{{ icon('user', 18) }}<span class="hide-sm">{{ L('Sign in', 'साइन-इन', 'سائن اِن') }}</span></a>{% endif %}
+    <button class="iconbtn install" type="button" data-install hidden aria-label="{{ L('Install app', 'ऐप इंस्टॉल करें', 'ایپ انسٹال کریں') }}">{{ icon('install', 18) }}</button>
+  </div>
+</div></header>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}<div class="wrap flashes" role="status">{% for cat, m in msgs %}<p class="flash flash-{{ cat }}">{{ m }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+<main id="main">{% block content %}{% endblock %}</main>
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+{% if request.path != '/coach' %}<a class="coach-fab" href="/coach">{{ icon('chat', 20) }} <span>{{ L('Ask the coach', 'कोच से पूछें', 'کوچ سے پوچھیں') }}</span></a>{% endif %}
+<footer class="footer"><div class="wrap footer-in">
+  <div class="footer-brand"><a href="{{ COMPANY.website }}" target="_blank" rel="noopener"><img src="/static/img/ibtidaa-logo-card.png" alt="Ibtidaa Tech" width="150" height="55" loading="lazy"></a>
+    <p><strong>{{ L('Made by Ibtidaa Tech', 'Ibtidaa Tech ने बनाया', 'Ibtidaa Tech نے بنایا') }}</strong><br>{{ COMPANY.tagline }}</p>
+    <p class="small"><a class="inline" href="tel:14416">{{ icon('phone', 14) }} {{ L('Feeling low? Tele-MANAS 14416', 'मन भारी है? टेली-मानस 14416', 'دل بوجھل ہے؟ ٹیلی مانس 14416') }}</a></p>
+    <p class="small"><a class="inline" href="tel:1930">{{ icon('phone', 14) }} {{ L('Lost money to fraud? 1930', 'ठगी में पैसे गए? 1930', 'فراڈ میں پیسے گئے؟ 1930') }}</a></p></div>
+  <div><h3>{{ L('Prepare', 'तैयारी', 'تیاری') }}</h3><a href="/score">{{ L('My score', 'मेरा स्कोर', 'میرا اسکور') }}</a><a href="/resume">{{ L('Resume check', 'रिज़्यूमे जाँच', 'ریزیومے جانچ') }}</a><a href="/resume/builder">{{ L('Resume builder', 'रिज़्यूमे बनाएँ', 'ریزیومے بنائیں') }}</a><a href="/interview">{{ L('Mock interview', 'मॉक इंटरव्यू', 'موک انٹرویو') }}</a><a href="/practice">{{ L('Daily practice', 'रोज़ का अभ्यास', 'روز کی مشق') }}</a><a href="/roadmap">{{ L('Roadmap', 'रोडमैप', 'روڈ میپ') }}</a></div>
+  <div><h3>{{ L('Apply', 'आवेदन', 'درخواست') }}</h3><a href="/tracker">{{ L('Tracker and goals', 'ट्रैकर और लक्ष्य', 'ٹریکر اور اہداف') }}</a><a href="/letters">{{ L('Letters and messages', 'पत्र और संदेश', 'خط اور پیغام') }}</a><a href="/offers">{{ L('Check an offer', 'ऑफ़र जाँचें', 'آفر جانچیں') }}</a><a href="/programs">{{ L('Programmes and dates', 'कार्यक्रम और तारीख़ें', 'پروگرام اور تاریخیں') }}</a><a href="/profile-tools">{{ L('Profile tools', 'प्रोफ़ाइल टूल', 'پروفائل ٹولز') }}</a><a href="/campus">{{ L('For placement cells', 'प्लेसमेंट सेल के लिए', 'پلیسمنٹ سیل کے لیے') }}</a></div>
+  <div><h3>{{ COMPANY.name }}</h3><a href="/about">{{ L('About, method and privacy', 'परिचय, तरीक़ा और निजता', 'تعارف، طریقہ اور رازداری') }}</a><a href="/developers">API + MCP</a><a href="/feedback">{{ L('Feedback', 'फ़ीडबैक', 'فیڈبیک') }}</a>{% for n, u in SISTER_APPS.items() %}<a href="{{ u }}" target="_blank" rel="noopener">{{ n }}</a>{% endfor %}
+    <div class="sdg-badges"><a href="/about#sdg" class="sdg" style="--sdg: #A21942">SDG 8</a><a href="/about#sdg" class="sdg" style="--sdg: #C5192D">SDG 4</a></div>
+    <p class="small muted">v{{ APP_VERSION }} · <a class="inline" href="{{ REPO_URL }}" rel="noopener" target="_blank">{{ L('Source code', 'सोर्स कोड', 'سورس کوڈ') }}</a></p></div>
+</div><div class="wrap"><p class="small disclaimer">{{ icon('alert', 14) }} <b>{{ NOT_A_GUARANTEE }}</b> {{ L('InternChance is not a recruiter and never asks for money.', 'InternChance भर्ती एजेंसी नहीं है और कभी पैसे नहीं माँगता।', 'InternChance بھرتی ایجنسی نہیں ہے اور کبھی پیسے نہیں مانگتا۔') }}</p></div></footer>
+<script>window.PD={lang:"{{ lang }}",speech:"{{ speech_lang }}",csrf:"{{ csrf }}",signedIn:{{ 'true' if user else 'false' }},uid:{{ (user.id[:8] if user else '')|tojson }},i18n:{{ {
+ 'copied': L('Copied', 'कॉपी हुआ', 'کاپی ہو گیا'), 'saved': L('Saved', 'सहेजा गया', 'محفوظ ہو گیا'), 'working': L('Working...', 'काम जारी है...', 'کام جاری ہے...'), 'fail': L('No connection. Please try again.', 'कनेक्शन नहीं है। दोबारा कोशिश कीजिए।', 'کنکشن نہیں ہے۔ دوبارہ کوشش کریں۔'),
+ 'noVoice': L('This browser cannot read aloud.', 'यह ब्राउज़र पढ़कर नहीं सुना सकता।', 'یہ براؤزر پڑھ کر نہیں سنا سکتا۔'), 'confirm': L('Delete this?', 'इसे हटाएँ?', 'اسے ہٹائیں؟'), 'stop': L('Stop', 'रोकें', 'روکیں'), 'noMic': L('Speech did not work. You can type instead.', 'बोलना काम नहीं आया। आप टाइप कर सकते हैं।', 'بولنا کام نہیں آیا۔ آپ ٹائپ کر سکتے ہیں۔'),
+ 'remove': L('Remove', 'हटाएँ', 'ہٹائیں'), 'done': L('Done', 'पूरा', 'مکمل'), 'streak': L('day streak', 'दिन की लय', 'دن کا تسلسل'), 'empty': L('Nothing here yet.', 'अभी यहाँ कुछ नहीं है।', 'ابھی یہاں کچھ نہیں ہے۔'), 'filled': L('Your score form is updated.', 'आपका स्कोर फ़ॉर्म भर गया।', 'آپ کا اسکور فارم بھر گیا۔'),
+ 'timeUp': L('Time is up.', 'समय समाप्त।', 'وقت ختم۔'), 'daysLeft': L('days left', 'दिन बाक़ी', 'دن باقی'), 'late': L('late', 'देर', 'دیر'), 'average': L('Average', 'औसत', 'اوسط'), 'words': L('words', 'शब्द', 'الفاظ'), 'fillFirst': L('Fill in the score form first.', 'पहले स्कोर फ़ॉर्म भरिए।', 'پہلے اسکور فارم بھریں۔')
+}|tojson }}};</script>
+<script src="{{ url_for('static', filename='js/app.js') }}?v={{ ASSET_V }}" defer></script>
+<script src="{{ url_for('static', filename='js/ic.js') }}?v={{ ASSET_V }}" defer></script>
+</body></html>

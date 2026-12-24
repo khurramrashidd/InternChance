@@ -1,0 +1,7 @@
+line-length = 200
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Text is written in English, Hindi and Urdu side by side; long lines keep each sentence whole.
+ignore = ["E501", "E731", "B008"]

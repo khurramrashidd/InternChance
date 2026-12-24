@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}{% from "_icons.html" import icon %}
+{% block title %}{{ L('Shared readiness score', 'साझा किया गया स्कोर', 'شیئر کیا گیا اسکور') }}{% endblock %}
+{% block ogimage %}{{ APP_URL }}/s/{{ token }}.png{% endblock %}{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}<div class="wrap narrow section center"><img class="share-img" src="/s/{{ token }}.png?lang={{ lang }}" width="1200" height="630" alt="{{ chance }}% · {{ tr(C.BANDS[band]) }}">{{ ui.notice(NOT_A_GUARANTEE) }}
+<p>{{ L('Someone shared their calculated readiness with you. What does yours look like?', 'किसी ने अपना स्कोर आपसे साझा किया। आपका कैसा है?', 'کسی نے اپنا اسکور آپ سے شیئر کیا۔ آپ کا کیسا ہے؟') }}</p><a class="btn btn-amber" href="/score">{{ icon('target', 18) }} {{ L('Calculate mine', 'मेरा निकालें', 'میرا نکالیں') }}</a></div>{% endblock %}

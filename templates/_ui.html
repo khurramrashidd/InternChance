@@ -1,0 +1,32 @@
+{% from "_icons.html" import icon %}
+{% macro head(title, sub='', ic='') -%}
+<section class="pagehead"><div class="wrap"><h1>{% if ic %}{{ icon(ic, 30) }} {% endif %}{{ title }}</h1>{% if sub %}<p class="lead">{{ sub }}</p>{% endif %}</div></section>
+{%- endmacro %}
+{% macro inp(name, label, type='text', ph='', value='', extra='', hint='') -%}
+<label class="field"><span>{{ label }}</span><input type="{{ type }}" name="{{ name }}" placeholder="{{ ph }}" value="{{ value }}" {{ extra|safe }}>{% if hint %}<small class="muted">{{ hint }}</small>{% endif %}</label>
+{%- endmacro %}
+{% macro area(name, label, rows=4, ph='', max=4000, value='', extra='') -%}
+<label class="field"><span>{{ label }}</span><textarea name="{{ name }}" rows="{{ rows }}" maxlength="{{ max }}" placeholder="{{ ph }}" {{ extra|safe }}>{{ value }}</textarea></label>
+{%- endmacro %}
+{% macro sel(name, label, options, value='', extra='') -%}
+<label class="field"><span>{{ label }}</span><select name="{{ name }}" {{ extra|safe }}>{% for v, t in options %}<option value="{{ v }}"{{ ' selected' if v|string == value|string }}>{{ t }}</option>{% endfor %}</select></label>
+{%- endmacro %}
+{% macro streams(extra='data-fill="stream"') -%}
+<label class="field"><span>{{ L('Stream', 'स्ट्रीम', 'اسٹریم') }}</span><select name="stream" {{ extra|safe }}>{% for k, v in C.STREAMS.items() %}<option value="{{ k }}">{{ tr(v.name) }}</option>{% endfor %}</select></label>
+{%- endmacro %}
+{% macro yes(name, label) -%}<label class="checkline"><input type="checkbox" name="{{ name }}" value="1"> <span>{{ label }}</span></label>{%- endmacro %}
+{% macro tool(name, cls='', id='') -%}
+<form class="tool {{ cls }}" data-tool="{{ name }}"{% if id %} id="{{ id }}"{% endif %} novalidate>
+{{ caller() }}
+<p class="tool-err" data-err role="alert" hidden></p></form>
+<div class="tool-out" data-out="{{ name }}" aria-live="polite"></div>
+{%- endmacro %}
+{% macro go(text, ic='sparkle', cls='') -%}<button class="btn {{ cls }}" type="submit">{{ icon(ic, 18) }} <span>{{ text }}</span></button>{%- endmacro %}
+{% macro question(q, n) -%}
+<fieldset class="card quiz-item" data-qid="{{ q.id }}">
+  <legend class="quiz-q-text"><span class="qnum">{{ n }}</span> <span{% if q.section != 'aptitude' %} lang="en" dir="ltr"{% endif %}>{{ q.q }}</span></legend>
+  <div class="opts">{% for o in q.opts %}<label class="opt"><input type="radio" name="a_{{ q.id }}" value="{{ loop.index0 }}"> <span dir="ltr">{{ o }}</span></label>{% endfor %}</div>
+  <input type="hidden" name="ids" value="{{ q.id }}">
+</fieldset>
+{%- endmacro %}
+{% macro notice(text) -%}<p class="calc-note" role="note">{{ icon('alert', 18) }} <b>{{ text }}</b></p>{%- endmacro %}

@@ -1,0 +1,47 @@
+{
+  "kind": "synthetic-base",
+  "trained_on": "data/internship_data.csv (synthetic, 5,000 rows)",
+  "rows": 5000,
+  "test_rows": 1000,
+  "positive_rate": 0.156,
+  "label_formula": "0.30*cgpa + 0.25*dsa + 0.20*projects + 0.15*hackathons + 0.10*certs > 5.0",
+  "label_formula_match": 1.0,
+  "intercept": -7.91974,
+  "weights": {
+    "cgpa": 0.34048,
+    "dsa": 0.35146,
+    "projects": 0.39768,
+    "hackathons": 0.22954,
+    "certs": 0.17205
+  },
+  "means": {
+    "cgpa": 7.88,
+    "dsa": 3.038,
+    "projects": 3.047,
+    "hackathons": 2.019,
+    "certs": 2.548
+  },
+  "metrics": [
+    {
+      "model": "Always 'not shortlisted' (baseline)",
+      "accuracy": 0.844,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "brier": 0.156
+    },
+    {
+      "model": "Random Forest (the first version)",
+      "accuracy": 0.966,
+      "f1": 0.886,
+      "roc_auc": 0.994,
+      "brier": 0.025
+    },
+    {
+      "model": "Logistic regression (used now)",
+      "accuracy": 0.87,
+      "f1": 0.286,
+      "roc_auc": 0.992,
+      "brier": 0.073
+    }
+  ]
+}

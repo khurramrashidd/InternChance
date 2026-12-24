@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}{% from "_icons.html" import icon %}
+{% block title %}{{ L('Resume check', 'रिज़्यूमे जाँच', 'ریزیومے جانچ') }}{% endblock %}
+{% block content %}
+{{ ui.head(L('Resume check', 'रिज़्यूमे जाँच', 'ریزیومے جانچ'), L('See your resume the way hiring software and a busy recruiter see it. Your file is read once and not stored.', 'अपना रिज़्यूमे वैसे देखिए जैसे भर्ती सॉफ़्टवेयर और व्यस्त रिक्रूटर देखता है। फ़ाइल एक बार पढ़ी जाती है, सहेजी नहीं जाती।', 'اپنا ریزیومے ویسے دیکھیں جیسے بھرتی سافٹ ویئر اور مصروف ریکروٹر دیکھتا ہے۔ فائل ایک بار پڑھی جاتی ہے، محفوظ نہیں ہوتی۔'), 'doc') }}
+<div class="wrap narrow section">{% call ui.tool('resume', 'card') %}
+<label class="field"><span>{{ L('Resume (PDF, up to 5 MB)', 'रिज़्यूमे (PDF, 5 MB तक)', 'ریزیومے (PDF، 5 MB تک)') }}</span><input type="file" name="file" accept="application/pdf,.pdf"></label>
+<details class="more"><summary>{{ L('Or paste the text', 'या टेक्स्ट पेस्ट करें', 'یا متن پیسٹ کریں') }}</summary>{{ ui.area('text', L('Resume text', 'रिज़्यूमे का टेक्स्ट', 'ریزیومے کا متن'), 8, max=40000) }}</details>
+{{ ui.area('jd', L('Job description (optional, for the match)', 'जॉब विवरण (वैकल्पिक, मेल देखने के लिए)', 'جاب کی تفصیل (اختیاری، میل دیکھنے کے لیے)'), 5, max=12000) }}
+{{ ui.go(L('Check my resume', 'रिज़्यूमे जाँचें', 'ریزیومے جانچیں'), 'search', 'btn-amber') }}{% endcall %}
+<h2 class="section" id="rewrite">{{ L('Write stronger points', 'बेहतर बिंदु लिखें', 'بہتر نکات لکھیں') }}</h2>{% call ui.tool('rewrite', 'card') %}
+{{ ui.area('lines', L('Your points, one per line (up to 8)', 'आपके बिंदु, हर पंक्ति में एक (8 तक)', 'آپ کے نکات، ہر سطر میں ایک (8 تک)'), 5, 'Worked on a website for the college fest', 2000, extra='dir="auto"') }}{{ ui.inp('role', L('For which role?', 'किस रोल के लिए?', 'کس رول کے لیے؟'), ph='Web developer') }}
+{{ ui.go(L('Suggest better lines', 'बेहतर पंक्तियाँ सुझाएँ', 'بہتر سطریں تجویز کریں')) }}{% endcall %}
+<p class="section"><a class="btn btn-ghost" href="/resume/builder">{{ icon('pencil', 16) }} {{ L('Build a new resume', 'नया रिज़्यूमे बनाएँ', 'نیا ریزیومے بنائیں') }}</a></p></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}{% from "_icons.html" import icon %}
+{% block title %}{{ L('Timed mock test', 'समय वाला मॉक टेस्ट', 'وقت والا موک ٹیسٹ') }}{% endblock %}
+{% block content %}{{ ui.head(L('Timed mock test', 'समय वाला मॉक टेस्ट', 'وقت والا موک ٹیسٹ'), L('15 questions in 15 minutes. It sends itself when time is up.', '15 मिनट में 15 सवाल। समय ख़त्म होते ही ख़ुद जमा हो जाएगा।', '15 منٹ میں 15 سوال۔ وقت ختم ہوتے ہی خود جمع ہو جائے گا۔'), 'timer') }}
+<div class="wrap narrow section"><div class="card timer-bar" data-timer="{{ minutes * 60 }}"><b>{{ minutes }}:00</b><button class="btn btn-small btn-amber" type="button" data-timer-start>{{ icon('play', 16) }} {{ L('Start', 'शुरू करें', 'شروع کریں') }}</button><a class="btn btn-small btn-ghost" href="/practice/mock">{{ L('New test', 'नया टेस्ट', 'نیا ٹیسٹ') }}</a></div>
+<div data-timer-body hidden>{% call ui.tool('grade', 'quiz-form', 'mock') %}{% for q in qs %}{{ ui.question(q, loop.index) }}{% endfor %}{{ ui.go(L('Finish', 'जमा करें', 'جمع کریں'), 'check', 'btn-amber') }}{% endcall %}</div></div>{% endblock %}
