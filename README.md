@@ -180,7 +180,8 @@ tests/                  66 tests: model, resume, checks, AI fallbacks, every pag
 
 ## Licence and credits
 
-MIT, as stated in the first version.
+© 2026 Ibtidaa Tech. All rights reserved. The code is here to read. To use, copy or change it, ask ibtidaatech@gmail.com
+first. Parts made by others keep their own licences. See [LICENSE](LICENSE).
 
 Built by [Khurram Rashid](https://www.linkedin.com/in/khurramrashidd) for Ibtidaa Tech. Fonts: Noto (SIL Open Font License).
 
